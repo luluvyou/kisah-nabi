@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perjalanan Kisah Nabi Muhammad ﷺ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root {
+    --gold: #f5c518;
+    --deep-gold: #c8960c;
+    --sky: #1a3a6b;
+    --sky-light: #2563a8;
+    --sand: #f4e4bc;
+    --green: #2d7a4f;
+    --green-light: #4caf77;
+    --red: #c0392b;
+    --purple: #6c3483;
+    --white: #fff8ef;
+    --dark: #1a1208;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(180deg, #0d1b3e 0%, #1a3a6b 40%, #2d1b00 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--white);
+  }
+
+  /* STARRY SKY */
+  #stars {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* MOON */
+  .moon {
+    position: fixed; top: 40px; right: 80px;
+    width: 90px; height: 90px;
+    background: radial-gradient(circle at 35% 35%, #fffde4, #f5c518);
+    border-radius: 50%;
+    box-shadow: 0 0 40px 20px rgba(245,197,24,0.3), 0 0 80px 40px rgba(245,197,24,0.1);
+    animation: moonFloat 6s ease-in-out infinite;
+    z-index: 1;
+  }
+  .moon::after {
+    content: '';
+    position: absolute;
+    top: 12px; left: 18px;
+    width: 30px; height: 30px;
+    background: rgba(255,255,200,0.4);
+    border-radius: 50%;
+    filter: blur(6px);
+  }
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+  }
+
+  /* HEADER */
+  header {
+    position: relative; z-index: 10;
+    text-align: center;
+    padding: 60px 20px 30px;
+  }
+  .title-arabic {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(245,197,24,0.6);
+    margin-bottom: 10px;
+    animation: fadeDown 1s ease;
+  }
+  .title-main {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.6rem, 5vw, 3rem);
+    color: var(--white);
+    line-height: 1.1;
+    text-shadow: 2px 4px 8px rgba(0,0,0,0.5);
+    animation: fadeDown 1s ease 0.2s both;
+  }
+  .title-sub {
+    font-size: 1rem;
+    color: rgba(255,248,239,0.7);
+    margin-top: 8px;
+    animation: fadeDown 1s ease 0.4s both;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TIMELINE CONTAINER */
+  .timeline {
+    position: relative; z-index: 5;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--gold), var(--deep-gold), var(--gold));
+    transform: translateX(-50%);
+    border-radius: 2px;
+    box-shadow: 0 0 15px rgba(245,197,24,0.4);
+  }
+
+  /* CHAPTER CARD */
+  .chapter {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    position: relative;
+  }
+  .chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .chapter:nth-child(even) { flex-direction: row-reverse; }
+
+  /* CARTOON CHARACTER */
+  .cartoon-wrap {
+    flex-shrink: 0;
+    width: 140px;
+    position: relative;
+    z-index: 2;
+  }
+  .cartoon-scene {
+    width: 140px;
+    height: 140px;
+    position: relative;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.4));
+    animation: floatChar 4s ease-in-out infinite;
+  }
+  .chapter:nth-child(even) .cartoon-scene { animation-delay: -2s; }
+  @keyframes floatChar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* DOT on timeline */
+  .timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 60px;
+    transform: translateX(-50%);
+    width: 24px; height: 24px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 4px solid var(--dark);
+    box-shadow: 0 0 15px var(--gold), 0 0 30px rgba(245,197,24,0.4);
+    z-index: 3;
+    animation: pulseDot 2s ease infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 15px var(--gold), 0 0 30px rgba(245,197,24,0.3); }
+    50% { box-shadow: 0 0 25px var(--gold), 0 0 50px rgba(245,197,24,0.6); }
+  }
+
+  /* CARD */
+  .card {
+    flex: 1;
+    background: rgba(255,248,239,0.07);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(245,197,24,0.3);
+    border-radius: 24px;
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: scale(1.03);
+    border-color: var(--gold);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(245,197,24,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .card-year {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .card-emoji {
+    font-size: 1.8rem;
+    position: absolute;
+    top: 20px; right: 20px;
+  }
+  .card-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255,248,239,0.85);
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .tag-lahir { background: rgba(76,175,119,0.3); color: #7fffb2; border: 1px solid #4caf77; }
+  .tag-wahyu { background: rgba(108,52,131,0.3); color: #d4a0ff; border: 1px solid #6c3483; }
+  .tag-hijrah { background: rgba(37,99,168,0.3); color: #7fc0ff; border: 1px solid #2563a8; }
+  .tag-perang { background: rgba(192,57,43,0.3); color: #ffb3a0; border: 1px solid #c0392b; }
+  .tag-kemenangan { background: rgba(245,197,24,0.3); color: #ffe873; border: 1px solid #f5c518; }
+
+  /* SVG CARTOONS */
+  svg text { font-family: 'Nunito', sans-serif; }
+
+  /* CHAPTER COLORS */
+  .chapter-1 .card { border-color: rgba(76,175,119,0.4); }
+  .chapter-2 .card { border-color: rgba(108,52,131,0.4); }
+  .chapter-3 .card { border-color: rgba(245,197,24,0.4); }
+  .chapter-4 .card { border-color: rgba(192,57,43,0.4); }
+  .chapter-5 .card { border-color: rgba(37,99,168,0.4); }
+  .chapter-6 .card { border-color: rgba(245,197,24,0.5); }
+  .chapter-7 .card { border-color: rgba(76,175,119,0.5); }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 5;
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(255,248,239,0.5);
+    font-size: 0.9rem;
+  }
+  .footer-arabic {
+    font-family: 'Scheherazade New', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(245,197,24,0.5);
+  }
+
+  /* SCROLL HINT */
+  .scroll-hint {
+    position: fixed;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    text-align: center;
+    animation: bounce 2s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+  .scroll-hint span { font-size: 0.8rem; color: rgba(255,248,239,0.6); }
+  .scroll-arrow { font-size: 1.4rem; display: block; }
+
+  /* DESERT BOTTOM */
+  .desert {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .timeline-line { left: 30px; }
+    .chapter, .chapter:nth-child(even) { flex-direction: column; padding-left: 60px; }
+    .timeline-dot { left: 30px; }
+    .cartoon-wrap { width: 110px; }
+    .cartoon-scene { width: 110px; height: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+<!-- Moon -->
+<div class="moon"></div>
+
+<!-- Desert silhouette -->
+<svg class="desert" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,80 Q180,20 360,70 Q540,120 720,60 Q900,0 1080,50 Q1260,100 1440,70 L1440,120 L0,120 Z" fill="rgba(90,50,10,0.5)"/>
+  <path d="M0,100 Q200,60 400,90 Q600,120 800,85 Q1000,50 1200,80 Q1350,100 1440,90 L1440,120 L0,120 Z" fill="rgba(60,30,5,0.7)"/>
+  <!-- Camel silhouette -->
+  <g transform="translate(100,50)">
+    <ellipse cx="30" cy="35" rx="22" ry="15" fill="rgba(80,40,5,0.8)"/>
+    <ellipse cx="55" cy="35" rx="18" ry="13" fill="rgba(80,40,5,0.8)"/>
+    <rect x="18" y="18" width="8" height="20" rx="4" fill="rgba(80,40,5,0.8)"/>
+    <rect x="38" y="10" width="6" height="12" rx="3" fill="rgba(80,40,5,0.8)"/>
+    <rect x="20" y="48" width="7" height="18" rx="3" fill="rgba(80,40,5,0.8)"/>
+    <rect x="30" y="48" width="7" height="18" rx="3" fill="rgba(80,40,5,0.8)"/>
+    <rect x="50" y="46" width="7" height="18" rx="3" fill="rgba(80,40,5,0.8)"/>
+    <rect x="60" y="46" width="7" height="18" rx="3" fill="rgba(80,40,5,0.8)"/>
+  </g>
+  <!-- Palm trees -->
+  <g transform="translate(1300,0)">
+    <rect x="15" y="40" width="6" height="70" fill="rgba(80,40,5,0.7)"/>
+    <ellipse cx="18" cy="35" rx="22" ry="14" fill="rgba(30,80,30,0.5)"/>
+    <ellipse cx="5" cy="45" rx="14" ry="8" fill="rgba(30,80,30,0.4)" transform="rotate(-30,5,45)"/>
+    <ellipse cx="30" cy="48" rx="14" ry="8" fill="rgba(30,80,30,0.4)" transform="rotate(30,30,48)"/>
+  </g>
+</svg>
+
+<!-- HEADER -->
+<header>
+  <div class="title-arabic">محمد رسول الله ﷺ</div>
+  <div class="title-main">🌙 Kisah Perjalanan Nabi Muhammad ﷺ</div>
+  <div class="title-sub">Perjalanan Hidup Sang Rasul Tercinta — Penuh Cinta & Keberanian</div>
+</header>
+
+<!-- TIMELINE -->
+<div class="timeline">
+  <div class="timeline-line"></div>
+
+  <!-- Chapter 1: Lahir -->
+  <div class="chapter chapter-1" data-chapter="1">
+    <div class="cartoon-wrap">
+      <svg class="cartoon-scene" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sky -->
+        <rect width="140" height="140" rx="20" fill="#0d1b3e"/>
+        <!-- Stars -->
+        <circle cx="20" cy="20" r="2" fill="white" opacity="0.8"/>
+        <circle cx="60" cy="15" r="1.5" fill="white" opacity="0.9"/>
+        <circle cx="110" cy="25" r="2" fill="white" opacity="0.7"/>
+        <circle cx="90" cy="10" r="1" fill="white"/>
+        <circle cx="40" cy="35" r="1" fill="white" opacity="0.6"/>
+        <!-- Moon with star -->
+        <circle cx="115" cy="30" r="16" fill="#f5c518" opacity="0.9"/>
+        <circle cx="122" cy="24" r="7" fill="#0d1b3e"/>
+        <polygon points="108,22 110,17 112,22 107,19 113,19" fill="#f5c518"/>
+        <!-- Mecca hills -->
+        <path d="M0,100 Q35,70 70,90 Q105,110 140,80 L140,140 L0,140Z" fill="#4a2a08"/>
+        <path d="M0,115 Q40,95 80,108 Q110,118 140,100 L140,140 L0,140Z" fill="#2d1b05"/>
+        <!-- Baby / crib -->
+        <ellipse cx="70" cy="108" rx="32" ry="14" fill="#8B6914"/>
+        <ellipse cx="70" cy="102" rx="28" ry="12" fill="#c49a2a"/>
+        <!-- Baby face -->
+        <circle cx="70" cy="95" r="12" fill="#f5cba7"/>
+        <circle cx="66" cy="93" r="2" fill="#2d1b05"/>
+        <circle cx="74" cy="93" r="2" fill="#2d1b05"/>
+        <path d="M67,99 Q70,102 73,99" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Glow / Nur -->
+        <circle cx="70" cy="95" r="18" fill="rgba(245,197,24,0.15)" stroke="rgba(245,197,24,0.3)" stroke-width="1"/>
+        <!-- Text -->
+        <text x="70" y="132" text-anchor="middle" fill="#f5c518" font-size="8" font-weight="bold">570 M</text>
+      </svg>
+    </div>
+    <div class="timeline-dot"></div>
+    <div class="card">
+      <div class="card-emoji">🌟</div>
+      <div class="card-year">570 Masehi</div>
+      <div class="card-title">Lahirnya Cahaya Dunia</div>
+      <div class="card-text">Di Mekah yang panas, di bulan Rabiul Awwal, lahirlah bayi yang akan mengubah dunia! Ibunya, Aminah, melihat cahaya yang terang saat melahirkannya. Seluruh semesta seakan bersukacita menyambut sang Nabi kecil ✨</div>
+      <span class="card-tag tag-lahir">🌱 KELAHIRAN</span>
+    </div>
+  </div>
+
+  <!-- Chapter 2: Yatim Piatu -->
+  <div class="chapter chapter-2" data-chapter="2">
+    <div class="cartoon-wrap">
+      <svg class="cartoon-scene" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <rect width="140" height="140" rx="20" fill="#1a2a1a"/>
+        <!-- Desert -->
+        <path d="M0,95 Q35,80 70,90 Q105,100 140,85 L140,140 L0,140Z" fill="#4a2a08"/>
+        <path d="M0,110 Q50,100 100,108 L140,105 L140,140 L0,140Z" fill="#2d1b05"/>
+        <!-- Tree -->
+        <rect x="105" y="55" width="7" height="50" fill="#4a3000"/>
+        <ellipse cx="108" cy="48" rx="20" ry="16" fill="#2d6b2d"/>
+        <!-- Old man - Abu Thalib -->
+        <circle cx="85" cy="65" r="13" fill="#d4a574"/>
+        <rect x="76" y="77" width="18" height="28" rx="4" fill="#5a3a1a"/>
+        <!-- Turban -->
+        <ellipse cx="85" cy="55" rx="14" ry="6" fill="#8B6914"/>
+        <rect x="71" y="52" width="28" height="8" rx="4" fill="#c49a2a"/>
+        <!-- Young Muhammad -->
+        <circle cx="50" cy="72" r="11" fill="#f5cba7"/>
+        <rect x="42" y="82" width="16" height="22" rx="3" fill="#2d5a8b"/>
+        <!-- Hand holding -->
+        <path d="M60,80 Q68,78 76,77" stroke="#d4a574" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Hug gesture -->
+        <path d="M68,82 Q72,88 76,85" stroke="#5a3a1a" stroke-width="2" fill="none"/>
+        <!-- Stars above -->
+        <circle cx="30" cy="20" r="2" fill="white" opacity="0.7"/>
+        <circle cx="60" cy="12" r="1.5" fill="white"/>
+        <circle cx="90" cy="18" r="1" fill="white"/>
+        <text x="70" y="132" text-anchor="middle" fill="#a0c8ff" font-size="7.5" font-weight="bold">Diasuh Paman</text>
+      </svg>
+    </div>
+    <div class="timeline-dot"></div>
+    <div class="card">
+      <div class="card-emoji">💛</div>
+      <div class="card-year">576–595 Masehi</div>
+      <div class="card-title">Si Yatim yang Tidak Pernah Menyerah</div>
+      <div class="card-text">Ayahnya wafat sebelum lahir, ibunya wafat saat usia 6 tahun. Tapi Muhammad kecil tidak sedih terus! Kakeknya Abdul Muthalib dan pamannya Abu Thalib merawatnya dengan penuh kasih. Beliau tumbuh jadi anak yang jujur dan disukai semua orang! 💪</div>
+      <span class="card-tag tag-lahir">❤️ MASA KECIL</span>
+    </div>
+  </div>
+
+  <!-- Chapter 3: Al-Amin -->
+  <div class="chapter chapter-3" data-chapter="3">
+    <div class="cartoon-wrap">
+      <svg class="cartoon-scene" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <rect width="140" height="140" rx="20" fill="#1a1a3a"/>
+        <!-- Market background -->
+        <rect x="0" y="80" width="140" height="60" fill="#2d1b05"/>
+        <rect x="10" y="70" width="35" height="30" fill="#8B6914" rx="3"/>
+        <rect x="55" y="65" width="35" height="35" fill="#6b4a0a" rx="3"/>
+        <rect x="100" y="72" width="30" height="28" fill="#7a5510" rx="3"/>
+        <!-- Awning -->
+        <path d="M5,70 Q27,60 45,70" fill="#c0392b" stroke="#900" stroke-width="1"/>
+        <path d="M50,65 Q72,55 90,65" fill="#2d7a4f" stroke="#1a4a2f" stroke-width="1"/>
+        <!-- Muhammad the trader -->
+        <circle cx="70" cy="55" r="13" fill="#f5cba7"/>
+        <rect x="60" y="67" width="20" height="26" rx="3" fill="#1a3a6b"/>
+        <!-- Turban -->
+        <path d="M57,50 Q70,40 83,50 Q83,44 70,42 Q57,44 57,50Z" fill="#c49a2a"/>
+        <!-- Smile -->
+        <path d="M65,60 Q70,64 75,60" stroke="#c0392b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Eyes -->
+        <circle cx="66" cy="54" r="2.5" fill="#2d1b05"/>
+        <circle cx="74" cy="54" r="2.5" fill="#2d1b05"/>
+        <!-- Scale in hand -->
+        <line x1="80" y1="65" x2="80" y2="80" stroke="#c49a2a" stroke-width="2"/>
+        <line x1="70" y1="80" x2="90" y2="80" stroke="#c49a2a" stroke-width="1.5"/>
+        <circle cx="72" cy="84" r="4" fill="#c49a2a" opacity="0.7"/>
+        <circle cx="88" cy="84" r="4" fill="#c49a2a" opacity="0.7"/>
+        <!-- Al-Amin badge -->
+        <rect x="5" y="5" width="55" height="20" rx="10" fill="rgba(245,197,24,0.2)" stroke="#f5c518" stroke-width="1"/>
+        <text x="32" y="18" text-anchor="middle" fill="#f5c518" font-size="9" font-weight="bold">AL-AMIN</text>
+        <!-- Stars -->
+        <circle cx="120" cy="15" r="2" fill="white" opacity="0.7"/>
+        <circle cx="130" cy="30" r="1.5" fill="white"/>
+        <text x="70" y="135" text-anchor="middle" fill="#f5c518" font-size="8" font-weight="bold">Si Jujur</text>
+      </svg>
+    </div>
+    <div class="timeline-dot"></div>
+    <div class="card">
+      <div class="card-emoji">⚖️</div>
+      <div class="card-year">595 Masehi</div>
+      <div class="card-title">Al-Amin: Si Paling Jujur se-Mekah!</div>
+      <div class="card-text">Muhammad muda berdagang dengan kejujuran luar biasa! Semua orang memanggilnya <strong>"Al-Amin"</strong> — artinya yang terpercaya. Bahkan musuh-musuhnya pun menitipkan harta berharga kepadanya. Lalu beliau menikah dengan Khadijah, wanita mulia yang pertama kali percaya padanya 💍</div>
+      <span class="card-tag tag-kemenangan">✨ AL-AMIN</span>
+    </div>
+  </div>
+
+  <!-- Chapter 4: Wahyu Pertama -->
+  <div class="chapter chapter-4" data-chapter="4">
+    <div class="cartoon-wrap">
+      <svg class="cartoon-scene" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f5c518" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#6c3483" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="140" height="140" rx="20" fill="#0d0520"/>
+        <!-- Cave Hira -->
+        <path d="M0,140 Q30,60 60,100 Q70,110 80,100 Q100,60 140,140Z" fill="#1a0a30"/>
+        <path d="M40,140 Q55,85 70,105 Q85,85 100,140Z" fill="#2d0a4a"/>
+        <!-- Light burst -->
+        <circle cx="70" cy="55" r="35" fill="url(#glow1)"/>
+        <!-- Muhammad meditating -->
+        <circle cx="70" cy="68" r="11" fill="#f5cba7"/>
+        <path d="M58,80 Q70,78 82,80 L80,100 Q70,103 60,100Z" fill="#1a3a1a"/>
+        <!-- Robe sitting -->
+        <path d="M55,100 Q70,103 85,100 Q80,115 70,118 Q60,115 55,100Z" fill="#1a3a1a"/>
+        <!-- Hands raised -->
+        <path d="M58,85 Q50,82 45,75" stroke="#f5cba7" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M82,85 Q90,82 95,75" stroke="#f5cba7" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Angel Jibril (abstract wings) -->
+        <path d="M20,30 Q45,50 70,40 Q95,50 120,30" stroke="rgba(245,197,24,0.7)" stroke-width="3" fill="rgba(245,197,24,0.1)" stroke-linecap="round"/>
+        <path d="M25,40 Q50,55 70,45 Q90,55 115,40" stroke="rgba(245,197,24,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Nur / Light rays -->
+        <line x1="70" y1="10" x2="70" y2="45" stroke="rgba(245,197,24,0.6)" stroke-width="2"/>
+        <line x1="45" y1="20" x2="60" y2="45" stroke="rgba(245,197,24,0.4)" stroke-width="1.5"/>
+        <line x1="95" y1="20" x2="80" y2="45" stroke="rgba(245,197,24,0.4)" stroke-width="1.5"/>
+        <!-- Iqra text -->
+        <text x="70" y="22" text-anchor="middle" fill="#f5c518" font-size="11" font-weight="bold" font-family="Scheherazade New, serif">اِقْرَأْ</text>
+        <text x="70" y="132" text-anchor="middle" fill="#d4a0ff" font-size="8" font-weight="bold">Gua Hira</text>
+      </svg>
+    </div>
+    <div class="timeline-dot"></div>
+    <div class="card">
+      <div class="card-emoji">📖</div>
+      <div class="card-year">610 Masehi</div>
+      <div class="card-title">IQRA! Wahyu Pertama yang Menggetarkan!</div>
+      <div class="card-text">Di Gua Hira yang sepi, Muhammad usia 40 tahun didatangi Malaikat Jibril! <strong>"IQRA!"</strong> (Bacalah!) — kata pertama yang turun. Nabi gemetar ketakutan dan berlari pulang ke Khadijah. Sejak itu, beliau resmi menjadi Rasulullah, utusan Allah untuk seluruh manusia! 🌟</div>
+      <span class="card-tag tag-wahyu">🌙 WAHYU</span>
+    </div>
+  </div>
+
+  <!-- Chapter 5: Isra Mi'raj -->
+  <div class="chapter chapter-5" data-chapter="5">
+    <div class="cartoon-wrap">
+      <svg class="cartoon-scene" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0d1b4a"/>
+            <stop offset="100%" stop-color="#1a0d3a"/>
+          </linearGradient>
+        </defs>
+        <rect width="140" height="140" rx="20" fill="url(#sky2)"/>
+        <!-- Stars -->
+        <circle cx="15" cy="20" r="1.5" fill="white" opacity="0.8"/>
+        <circle cx="35" cy="10" r="1" fill="white"/>
+        <circle cx="80" cy="8" r="2" fill="white" opacity="0.9"/>
+        <circle cx="120" cy="15" r="1" fill="white"/>
+        <circle cx="105" cy="35" r="1.5" fill="white" opacity="0.7"/>
+        <!-- Milky way -->
+        <path d="M0,60 Q70,40 140,65" stroke="rgba(255,255,255,0.1)" stroke-width="15" fill="none"/>
+        <!-- Buraq (flying horse) -->
+        <ellipse cx="70" cy="90" rx="40" ry="18" fill="#f5c518" opacity="0.9"/>
+        <path d="M30,90 Q25,80 30,72 Q35,85 50,88Z" fill="#f5c518"/>
+        <path d="M110,90 Q118,82 115,75 Q110,88 95,90Z" fill="#f5c518"/>
+        <!-- Buraq head -->
+        <ellipse cx="112" cy="80" rx="14" ry="10" fill="#f5c518"/>
+        <circle cx="118" cy="77" r="3" fill="#2d1b05"/>
+        <path d="M108,88 Q112,93 116,88" stroke="#c49a2a" stroke-width="1.5" fill="none"/>
+        <!-- Wings -->
+        <path d="M50,82 Q70,60 90,82" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+        <path d="M55,86 Q70,68 85,86" fill="rgba(255,255,255,0.2)"/>
+        <!-- Muhammad on Buraq -->
+        <circle cx="75" cy="68" r="10" fill="#f5cba7"/>
+        <rect x="67" y="77" width="16" height="14" rx="3" fill="#2d5a8b"/>
+        <!-- Turban -->
+        <path d="M65,64 Q75,56 85,64 Q83,60 75,58 Q67,60 65,64Z" fill="#c49a2a"/>
+        <!-- Light trail -->
+        <path d="M30,95 Q10,100 0,98" stroke="rgba(245,197,24,0.5)" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M28,90 Q8,92 0,88" stroke="rgba(245,197,24,0.3)" stroke-width="2" fill="none"/>
+        <!-- Masjid silhouette below -->
+        <rect x="5" y="115" width="25" height="20" fill="rgba(245,197,24,0.3)"/>
+        <path d="M5,115 L17,105 L30,115Z" fill="rgba(245,197,24,0.4)"/>
+        <circle cx="35" cy="110" r="5" fill="rgba(245,197,24,0.3)"/>
+        <rect x="33" y="110" width="4" height="25" fill="rgba(245,197,24,0.3)"/>
+        <text x="70" y="135" text-anchor="middle" fill="#a0c8ff" font-size="7.5" font-weight="bold">Isra Mi'raj</text>
+      </svg>
+    </div>
+    <div class="timeline-dot"></div>
+    <div class="card">
+      <div class="card-emoji">🚀</div>
+      <div class="card-year">621 Masehi</div>
+      <div class="card-title">Naik ke Langit ke-7! Perjalanan Terjauh!</div>
+      <div class="card-text">Subhanallah! Dalam satu malam, Nabi naik kendaraan ajaib <strong>Buraq</strong> dari Mekah ke Yerusalem, lalu naik ke langit ke-7 bertemu Allah! Di sinilah perintah sholat 5 waktu turun. Perjalanan yang tak tertandingi oleh siapapun di dunia! 🌠</div>
+      <span class="card-tag tag-wahyu">🌙 ISRA MI'RAJ</span>
+    </div>
+  </div>
+
+  <!-- Chapter 6: Hijrah -->
+  <div class="chapter chapter-6" data-chapter="6">
+    <div class="cartoon-wrap">
+      <svg class="cartoon-scene" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <rect width="140" height="140" rx="20" fill="#1a0d05"/>
+        <!-- Desert road -->
+        <path d="M0,100 Q70,85 140,100 L140,140 L0,140Z" fill="#3d2a0a"/>
+        <path d="M20,110 Q70,98 120,108 L140,110 L140,140 L0,140Z" fill="#2d1b05"/>
+        <!-- Path/road -->
+        <path d="M0,120 Q70,105 140,118" stroke="rgba(245,197,24,0.3)" stroke-width="2" stroke-dasharray="8,6" fill="none"/>
+        <!-- Gua Tsur (cave) -->
+        <path d="M95,60 Q120,40 140,60 L140,100 Q120,95 95,100Z" fill="#2d1500"/>
+        <path d="M100,65 Q118,50 135,65 L135,95 Q118,90 100,95Z" fill="#1a0d00"/>
+        <!-- Spider web -->
+        <line x1="100" y1="65" x2="135" y2="65" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+        <line x1="117" y1="55" x2="117" y2="75" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+        <circle cx="117" cy="65" r="8" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+        <!-- Muhammad and Abu Bakar -->
+        <circle cx="40" cy="72" r="11" fill="#f5cba7"/>
+        <rect x="32" y="82" width="16" height="22" rx="3" fill="#1a4a2a"/>
+        <path d="M30,68 Q40,60 50,68 Q48,64 40,62 Q32,64 30,68Z" fill="#c49a2a"/>
+        <circle cx="65" cy="75" r="10" fill="#d4a574"/>
+        <rect x="57" y="84" width="15" height="20" rx="3" fill="#4a1a2a"/>
+        <path d="M56,71 Q65,64 74,71 Q72,67 65,65 Q58,67 56,71Z" fill="#8B6914"/>
+        <!-- Connecting hand -->
+        <path d="M51,85 Q58,83 57,85" stroke="#d4a574" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Stars/night -->
+        <circle cx="20" cy="20" r="2" fill="white" opacity="0.8"/>
+        <circle cx="50" cy="12" r="1.5" fill="white"/>
+        <circle cx="80" cy="18" r="1" fill="white"/>
+        <!-- Moon -->
+        <circle cx="25" cy="28" r="12" fill="#f5c518" opacity="0.7"/>
+        <circle cx="30" cy="23" r="6" fill="#1a0d05"/>
+        <text x="70" y="135" text-anchor="middle" fill="#4caf77" font-size="8" font-weight="bold">Hijrah ke Madinah</text>
+      </svg>
+    </div>
+    <div class="timeline-dot"></div>
+    <div class="card">
+      <div class="card-emoji">🏃</div>
+      <div class="card-year">622 Masehi</div>
+      <div class="card-title">Hijrah! Kabur di Malam Gelap Bersama Sahabat!</div>
+      <div class="card-text">Kafir Quraisy mau membunuh Nabi! Bersama sahabat Abu Bakar, Nabi bersembunyi di <strong>Gua Tsur</strong> 3 hari. Ajaibnya — laba-laba membuat sarang dan burung merpati bertelur di depan gua, sehingga musuh tak berani masuk! Lalu mereka selamat hijrah ke Madinah! 🕷️🐦</div>
+      <span class="card-tag tag-hijrah">✈️ HIJRAH</span>
+    </div>
+  </div>
+
+  <!-- Chapter 7: Fathu Makkah -->
+  <div class="chapter chapter-7" data-chapter="7">
+    <div class="cartoon-wrap">
+      <svg class="cartoon-scene" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow2" cx="50%" cy="40%" r="50%">
+            <stop offset="0%" stop-color="#f5c518" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#f5c518" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="140" height="140" rx="20" fill="#1a2a08"/>
+        <!-- Sky with dawn -->
+        <rect width="140" height="70" rx="20" fill="url(#glow2)"/>
+        <!-- Mecca landscape -->
+        <path d="M0,90 Q35,70 70,85 Q105,100 140,80 L140,140 L0,140Z" fill="#3d2a0a"/>
+        <!-- Kaaba -->
+        <rect x="50" y="65" width="40" height="40" fill="#1a1208"/>
+        <rect x="50" y="65" width="40" height="8" fill="#c49a2a" opacity="0.6"/>
+        <rect x="52" y="85" width="18" height="20" rx="2" fill="#2d2010" opacity="0.7"/>
+        <!-- Kaaba gold line -->
+        <rect x="50" y="73" width="40" height="2" fill="#f5c518" opacity="0.7"/>
+        <!-- Flag on Kaaba -->
+        <line x1="90" y1="65" x2="90" y2="50" stroke="#c49a2a" stroke-width="1.5"/>
+        <path d="M90,50 L105,56 L90,62Z" fill="#c49a2a"/>
+        <!-- Army of believers -->
+        <!-- Person 1 -->
+        <circle cx="20" cy="78" r="7" fill="#f5cba7"/>
+        <rect x="15" y="84" width="10" height="14" rx="2" fill="#1a4a2a"/>
+        <!-- Person 2 -->
+        <circle cx="35" cy="80" r="7" fill="#d4a574"/>
+        <rect x="30" y="86" width="10" height="14" rx="2" fill="#2d5a8b"/>
+        <!-- Muhammad in center -->
+        <circle cx="70" cy="72" r="11" fill="#f5cba7"/>
+        <rect x="62" y="82" width="16" height="20" rx="3" fill="#1a3a6b"/>
+        <path d="M60,68 Q70,60 80,68 Q78,64 70,62 Q62,64 60,68Z" fill="#c49a2a"/>
+        <!-- Smile + raised hand -->
+        <path d="M66,77 Q70,80 74,77" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M78,78 Q85,70 88,65" stroke="#f5cba7" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Person 3 -->
+        <circle cx="105" cy="79" r="7" fill="#c8956c"/>
+        <rect x="100" y="85" width="10" height="14" rx="2" fill="#4a1a2a"/>
+        <!-- Person 4 -->
+        <circle cx="120" cy="77" r="7" fill="#f5cba7"/>
+        <rect x="115" y="83" width="10" height="14" rx="2" fill="#1a3a1a"/>
+        <!-- Sunlight rays -->
+        <line x1="70" y1="5" x2="70" y2="35" stroke="rgba(245,197,24,0.5)" stroke-width="3"/>
+        <line x1="45" y1="10" x2="58" y2="35" stroke="rgba(245,197,24,0.3)" stroke-width="2"/>
+        <line x1="95" y1="10" x2="82" y2="35" stroke="rgba(245,197,24,0.3)" stroke-width="2"/>
+        <line x1="25" y1="20" x2="50" y2="40" stroke="rgba(245,197,24,0.2)" stroke-width="1.5"/>
+        <line x1="115" y1="20" x2="90" y2="40" stroke="rgba(245,197,24,0.2)" stroke-width="1.5"/>
+        <text x="70" y="134" text-anchor="middle" fill="#f5c518" font-size="7.5" font-weight="bold">Fathu Makkah 630M</text>
+      </svg>
+    </div>
+    <div class="timeline-dot"></div>
+    <div class="card">
+      <div class="card-emoji">🕋</div>
+      <div class="card-year">630 Masehi</div>
+      <div class="card-title">Fathu Makkah! Kemenangan Tanpa Darah!</div>
+      <div class="card-text">10.000 pasukan Muslim memasuki Mekah — tapi Nabi melarang kekerasan! Beliau berkata: <em>"Pergilah, kalian semua bebas!"</em> kepada musuh-musuhnya. Berhala-berhala dihancurkan, Kabah dibersihkan. Kemenangan paling mulia dalam sejarah — tanpa dendam, hanya kasih sayang! 🤍</div>
+      <span class="card-tag tag-kemenangan">🏆 KEMENANGAN</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-arabic">وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ</div>
+  <p>"Dan tidaklah Kami mengutusmu (Muhammad) melainkan sebagai rahmat bagi seluruh alam."</p>
+  <p style="margin-top: 6px; font-size: 0.8rem;">(QS. Al-Anbiya: 107)</p>
+  <p style="margin-top: 20px;">☪️ Dibuat dengan cinta untuk mengenal Rasulullah ﷺ</p>
+</footer>
+
+<!-- Scroll hint -->
+<div class="scroll-hint" id="scrollHint">
+  <span class="scroll-arrow">👇</span>
+  <span>Scroll untuk melihat kisah selanjutnya</span>
+</div>
+
+<script>
+  // Generate stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 150; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 3 + 1;
+    star.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 60}%;
+      --dur: ${Math.random() * 3 + 2}s;
+    `;
+    starsContainer.appendChild(star);
+  }
+
+  // Intersection Observer for chapter reveal
+  const chapters = document.querySelectorAll('.chapter');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  chapters.forEach(ch => observer.observe(ch));
+
+  // Hide scroll hint on scroll
+  window.addEventListener('scroll', () => {
+    const hint = document.getElementById('scrollHint');
+    if (window.scrollY > 200) {
+      hint.style.opacity = '0';
+      hint.style.transition = 'opacity 0.5s';
+    } else {
+      hint.style.opacity = '1';
+    }
+  });
+
+  // Card hover sparkle effect
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mouseenter', function(e) {
+      this.style.boxShadow = '0 0 30px rgba(245,197,24,0.3), 0 8px 32px rgba(0,0,0,0.3)';
+    });
+    card.addEventListener('mouseleave', function() {
+      this.style.boxShadow = '';
+    });
+  });
+</script>
+</body>
+</html>
